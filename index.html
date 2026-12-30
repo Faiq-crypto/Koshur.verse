@@ -190,7 +190,7 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].incl
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>6e4){news();weather()}});
 function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️ Light mode':'🌙 Dark mode'}
 let saved;try{saved=localStorage.getItem('kvt')}catch{}
-theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+theme(saved|| 'light'); (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('kvt',t)}catch{}};
 for(const n of['All','Srinagar','Jammu','Baramulla','Anantnag','Kupwara','Snow','Highway']){const c=el('button',n,$('chips'));c.onclick=()=>{$('q').value=n==='All'?'':n;limit=25;[...$('chips').children].forEach(x=>x.classList.toggle('on',x===c));render()}}
 (()=>{const d=new Date(new Date().toLocaleDateString('en-CA',{timeZone:TZ})),y=d.getUTCFullYear()-(d.getUTCMonth()<11?1:0),n=Math.floor((d-Date.UTC(y,11,21))/864e5)+1;
